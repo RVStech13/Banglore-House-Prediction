@@ -3,17 +3,10 @@ import pickle
 import pandas as pd
 
 # Load model
-model = pickle.load(open("RidgeModel.pkl", "rb"))
+model = pickle.load(open("LR.pkl", "rb"))
 
-#Correctly extract OneHotEncoder from named pipeline
-try:
-    encoder = model.named_steps['columntransformer'].named_transformers_['onehotencoder']
-    location_list = sorted(encoder.categories_[0].tolist())
-except Exception as e:
-    st.error(f"Error loading location list: {e}")
-    location_list = []
 
-st.title("🏠 Bengaluru House Price Prediction")
+st.title("Breast Cancer Prediction")
 
 location = st.selectbox("Select Location", location_list)
 BHK = st.number_input("Enter BHK (Bedrooms)", min_value=1, step=1)
